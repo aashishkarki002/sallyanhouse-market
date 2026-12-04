@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { Analytics } from '@vercel/analytics/next';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -17,7 +18,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           background: '#f5f5f7',
           fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif',
         }}
-      >{children}</body>
+      >
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
